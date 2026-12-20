@@ -1,0 +1,31 @@
+name: GenoScope CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Run unit & integration tests
+        run: pytest -v
+      - name: Run headless CLI smoke test on bundled oncology panel
+        run: |
+          python -m genoscope.cli \
+            --r1 sample_data/Sample_CancerPanel_R1.fastq \
+            --r2 sample_data/Sample_CancerPanel_R2.fastq \
+            --ref sample_data/hg38_cancer_panel_ref.fasta \
+            --sample CI_SmokeTest \
+            --out-dir /tmp/genoscope_ci_out
