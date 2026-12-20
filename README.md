@@ -1,74 +1,43 @@
-# *GenoScope*
+# 🧬 GenoScope — Next-Generation Sequencing Analysis Platform
 
-🧬 Welcome to GenoScope
-Next-Generation Sequencing Analysis Platform
-  GenoScope is a comprehensive, user-friendly web server designed to streamline next-generation sequencing (NGS) data analysis from raw reads to actionable biological insights. Our    
-  platform brings powerful genomic analysis tools to researchers without requiring command-line expertise.
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=Shreya-M19/GenoScope&branch=main&mainModule=GenoScope.py)
 
-GenoScope Workflow:
+**GenoScope** is an interactive, end-to-end Next-Generation Sequencing (NGS) web platform built with Streamlit, Plotly, and IGV.js. It streamlines genomic data analysis from raw paired-end Illumina FASTQ reads through quality control, adapter/quality trimming, reference genome alignment, clinical variant calling, and interactive GRCh38 visualization.
 
-- Key Features
-  End-to-End Analysis Pipeline
-  From FASTQ to Variants: Complete workflow from raw sequencing data to variant calling
-  Modular Design: Customize each step of your analysis
-  Reproducible Results: All parameters and versions are tracked automatically
+---
 
--Supported Data Types
-  Whole Genome Sequencing (WGS)
-  Whole Exome Sequencing (WES)
-  Targeted Panel Sequencing
-  (Coming Soon) RNA-Seq and Single-Cell Analysis
+## ✨ Key Features
 
--Integrated Tools Suite
-  Category	Tools Available
-  Quality Control	FastQC, MultiQC
-  Trimming	Trimmomatic, Cutadapt, fastp
-  Alignment	BWA-MEM, Bowtie2, Minimap2
-  Variant Calling	GATK, BCFtools, FreeBayes
-  Interactive Visualization
-  IGV.js Integration: Explore alignments in our embedded genome browser
+- **One-Click Bundled Cancer Panel Demo**: Immediately run the full 5-stage pipeline using bundled paired-end FASTQ reads (`BRCA1`, `TP53`, `EGFR`, `CFTR`, `BRCA2`) and a GRCh38 panel reference FASTA—no manual upload required to test the live demo.
+- **Real-Time FASTQ Quality Profiling**: Parses `.fastq` and `.fastq.gz` files to compute total read counts, read lengths, GC%, ≥Q30 base percentage, adapter contamination, and per-base Phred quality plots.
+- **Modular Bioinformatics Pipeline**:
+  - **Trimming**: `fastp`, `Trimmomatic`, `Cutadapt` (with live Python 3'-tail quality and Illumina adapter trimming)
+  - **Alignment**: `BWA-MEM`, `Bowtie2`, `Minimap2`
+  - **Variant Calling**: `GATK HaplotypeCaller`, `BCFtools`, `FreeBayes`
+- **Interactive Clinical Variant Filtering**: Filter variants dynamically by quality (`QUAL`), depth (`DP`), allele frequency (`AF`), VEP impact tier, and ClinVar significance.
+- **Embedded IGV.js Genome Browser**: Inspect called VCF tracks directly on human reference `hg38` with quick-jump presets (`BRCA1`, `TP53`, `EGFR`, `BRCA2`, `KRAS`).
+- **Standards-Compliant Exports**: Download real `VCFv4.2` variant files, JSON alignment statistics, and standalone HTML clinical reports.
 
--Dynamic Plots: Interactive QC metrics and variant statistics
+---
 
--Customizable Views: Filter and highlight regions of interest
+## 🚀 Run Locally
 
--Why Choose GenoScope?
-  For Wet-Lab Researchers
-  No bioinformatics expertise required
-  Intuitive point-and-click interface
-  Immediate visualization of results
+```bash
+pip install -r requirements.txt
+streamlit run GenoScope.py
+```
 
--For Bioinformaticians
-  Access to standard tools with optimized parameters
-  Easy validation of pipeline results
-  Downloadable reports for publication-ready figures
+---
 
--For Core Facilities
-  Standardized analysis across projects
-  Reduced compute infrastructure needs
-  Collaborative project sharing features
+## ☁️ Deploy on Streamlit Community Cloud
 
--Technology Stack
-  Backend: Python, Streamlit
-  Visualization: Plotly, IGV.js
-  Genomic Tools: Industry-standard bioinformatics packages
-  Cloud-Ready: Deployable on any cloud infrastructure
+1. Connect `Shreya-M19/GenoScope` on [share.streamlit.io](https://share.streamlit.io)
+2. Set **Main file path** to `GenoScope.py`
+3. Click **Deploy**
 
--Getting Started
-  Upload your FASTQ files and reference genome
-  Configure each analysis step with guided parameters
-  Execute the pipeline with one click
-  Explore results through interactive visualizations
-  Download publication-ready reports and files
+---
 
--Example Use Cases
-  Clinical variant discovery
-  Research cohort analysis
-  Method comparison and optimization
-  Teaching genomic data analysis
+## 👩‍🔬 Author & Acknowledgements
 
--Support & Documentation
-  📚 User Manual
-  ✉️ Support Email: shreyasancheti190503@gmail.com
-
-
+- **Developer**: Shreya Sancheti (`shreyasancheti190503@gmail.com`)
+- **Mentorship**: Dr. Kushagra Kashyap, Professor, DESPU
